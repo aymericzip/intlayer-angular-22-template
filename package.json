@@ -17,7 +17,7 @@
     "@angular/forms": "^22.1.7",
     "@angular/platform-browser": "^22.1.7",
     "@angular/router": "^22.1.7",
-    "@types/node": "^26.6.1",
+    "@types/node": "^26.6.2",
     "angular-intlayer": "latest",
     "intlayer": "latest",
     "rxjs": "~7.8.2",
@@ -34,6 +34,6 @@
     "prettier": "^3.9.8",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.3",
-    "vitest": "^5.0.1"
+    "vitest": "^4.1.11"
   }
 }
