@@ -1,15 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { useIntlayer } from 'angular-intlayer';
-import { LocaleSwitcherComponent } from './locale-switcher.component';
 
+/** Root of the app: the page of the locale in the URL. */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, LocaleSwitcherComponent],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [RouterOutlet],
+  template: '<router-outlet />',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {
-  protected readonly title = signal('angular-21-app');
-  protected readonly content = useIntlayer('app');
-}
+export class App {}
