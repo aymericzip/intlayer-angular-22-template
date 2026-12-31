@@ -9,7 +9,9 @@ import {
   signal,
 } from '@angular/core';
 import { useIntlayer } from 'angular-intlayer';
+import { useTracker } from 'angular-intlayer/analytics';
 import type { FeatureCardId } from '../ui/featureCard';
+import { trackSectionViews } from './trackSectionViews';
 
 /**
  * Sticky list of the cards. The card in view is highlighted, tracked with an
@@ -64,6 +66,7 @@ export class TableOfContents {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    const { track } = useTracker();
 
     afterNextRender(() => {
       const observer = new IntersectionObserver(
@@ -84,6 +87,7 @@ export class TableOfContents {
       }
 
       destroyRef.onDestroy(() => observer.disconnect());
+      destroyRef.onDestroy(trackSectionViews(this.cardIds(), track));
     });
   }
 }
